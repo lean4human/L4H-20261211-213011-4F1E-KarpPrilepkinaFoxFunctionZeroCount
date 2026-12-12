@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero shifts and one-component vectors are permitted. The strict inequalities exclude zero dimensions and zero scales.",
+      "clause": "parameter-domains",
+      "conclusion": "The zero-count comparison is asserted for every parameter tuple satisfying these conditions and the three scalar conditions checked in the balance clause.",
+      "definitions": "The numerator scale and shift vectors are functions on Fin p. The denominator scale and shift vectors are functions on Fin q, so their lengths match the paper.",
+      "dependencies": "The natural-number and finite-index types fix the index domains and allow finite products and sums over every component.",
+      "hypotheses": "Both dimensions and all scales are strictly positive, and each shift is nonnegative. The denominator requirements occur independently of the numerator requirements.",
+      "nonvacuity": "Taking one component on each side with unit scales and zero shifts meets these domain conditions and yields balanced parameters.",
+      "quantifiers": "The proposition quantifies over both natural-number dimensions and over each of the four real vectors before applying their respective side conditions.",
+      "scope_and_credit": "The quantification comes from the vectors in the paper and the hypotheses introducing Conjecture Three on page Seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal dimensions remove the half-difference term. Equal scale vectors give radius one, and zero excess is admitted.",
+      "clause": "excess-and-radius",
+      "conclusion": "The two computed values enter the scalar bounds. The radius also fixes the upper endpoint of the Fox zero-count interval.",
+      "definitions": "Excess subtracts the sum of numerator shifts from the sum of denominator shifts and adds half the difference of the numerator and denominator dimensions. Radius divides the powered numerator scale product by its denominator counterpart.",
+      "dependencies": "Real casts precede subtraction of the dimensions, which preserves the signed half-difference when the denominator dimension is larger.",
+      "hypotheses": "Positive scales make every real power in the products positive, including the entire product in the denominator.",
+      "nonvacuity": "Two unit scales per side with shifts three and three versus one and seven give radius one and excess two.",
+      "quantifiers": "The excess is determined by the chosen shifts and both dimensions, and the radius is determined by the chosen scales.",
+      "scope_and_credit": "The definitions follow Equation Sixteen on page Seven and part C of Corollary One on page Eight, as recalled on page Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero excess and radius one are included. Positive scales ensure a strictly positive radius, and the counted intervals exclude their endpoints.",
+      "clause": "balance-and-bounds",
+      "conclusion": "Once these scalar conditions and the componentwise bounds hold, the proposition requires the Fox count to be at most the control count.",
+      "definitions": "Balance is equality of the finite sums of the two scale vectors. The excess and the radius are the quantities defined in the preceding clause.",
+      "dependencies": "The implications form the conjunction of the paper conditions for a universal comparison. Their written order leaves that scope intact.",
+      "hypotheses": "The target requires equal scale sums, nonnegative excess and radius at most one, with the same weak and strict comparisons as the manuscript.",
+      "nonvacuity": "Unit scales on both sides with equal length and matching zero shifts satisfy balance, zero excess and radius one simultaneously.",
+      "quantifiers": "After fixing the two dimensions and all vectors, the implication tests balance, excess and radius for that tuple.",
+      "scope_and_credit": "Conjecture Three states these three scalar conditions. The use of Theorem Eight for the authors’ single-zero result supplies separate context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident numerator and denominator poles may cancel, and the prescribed contour remains clear of the possible numerator poles in either case.",
+      "clause": "fox-integrand",
+      "conclusion": "The quotient enters the normalized Fox contour integral whose zeros are counted on the left side of the comparison.",
+      "definitions": "The quotient multiplies Gamma of each scaled contour variable plus its numerator shift and divides by the corresponding denominator product. The Fox integrand multiplies it by the input raised to the negative contour variable.",
+      "dependencies": "The integral uses the complex normalization from Equation Twenty One. Parametrizing an upward vertical line cancels the imaginary unit in that normalization.",
+      "hypotheses": "Positive scales and nonnegative numerator shifts place the candidate numerator poles on the nonpositive real axis. The contours specified in the manuscript avoid them.",
+      "nonvacuity": "Unit scales recover the paper’s Meijer Gamma quotient and supply a shared instance for comparing the two formulations.",
+      "quantifiers": "For each admissible parameter tuple, the quotient is a function of a complex contour variable and the Fox function is sampled at real arguments in its open interval.",
+      "scope_and_credit": "Equation Twenty One on page Twelve gives the integral. Section Two on page Five explicitly identifies its unit-scale Meijer specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Excess exactly one uses the limiting integral. The radius is excluded from the zero count, and excess zero uses the separate left loop.",
+      "clause": "positive-excess-contour",
+      "conclusion": "Both Lean branches represent the vertical integral of the manuscript on the interior domain used in the left zero set.",
+      "definitions": "For excess above one the inverse Mellin integral is absolutely convergent. For the remaining positive excess the formula integrates from negative to positive height and takes the limit.",
+      "dependencies": "Theorem Six gives improper convergence throughout the positive-excess interior. The decay in Equation Twenty Three gives absolute integrability for excess above one.",
+      "hypotheses": "Real part one lies to the right of the possible numerator poles. Balance and positive excess give the convergence in Theorem Six at points strictly inside the radius.",
+      "nonvacuity": "Two unit scales per side and the shifts used in the handoff give excess two, so the inverse Mellin branch is exercised by the fixed counterexample.",
+      "quantifiers": "For every admissible tuple with strictly positive excess and every real input between zero and the radius, the Fox definition uses an upward vertical contour.",
+      "scope_and_credit": "Theorem Six and Equation Twenty Three support this definition. Conjecture Three supplies the zero-count claim over the full admissible range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict interior condition gives exponential decay along the left arms. The upper segment uses reversed orientation and the endpoint at the radius is excluded.",
+      "clause": "zero-excess-contour",
+      "conclusion": "The limit of these normalized contour integrals supplies the Fox value in the left zero set when excess is zero.",
+      "definitions": "The lower horizontal arm runs to real part one, the right vertical segment runs upward, and the upper horizontal arm runs back to the left. The vertical segment contributes the imaginary differential.",
+      "dependencies": "Equation Twenty One allows this left loop. Along its fixed nonzero heights, Gamma reflection and Stirling estimates with equal scale sums give exponential decay for an argument below the radius.",
+      "hypotheses": "The selected heights lie on opposite sides of the real axis and the right edge lies to the right of the possible numerator poles.",
+      "nonvacuity": "Matching unit scales and matching shifts are one admissible family with zero excess and both zero sets potentially infinite.",
+      "quantifiers": "The entire zero-excess part of the admissible parameter range remains in the universal claim, with real arguments strictly between zero and the radius.",
+      "scope_and_credit": "The zero-excess inclusion is explicit in Conjecture Three. The representing-measure claim about an endpoint atom is posed separately as Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero shifts are allowed. The unit endpoint, where the denominators vanish, is excluded together with the zero endpoint.",
+      "clause": "control-function",
+      "conclusion": "The zero set of this difference of finite sums gives the right-hand side of the comparison.",
+      "definitions": "Each term is a power with exponent given by shift divided by scale, over one minus the power with reciprocal-scale exponent. The denominator-side sum is subtracted.",
+      "dependencies": "Equation Fourteen defines the control function. At unit scales the common divisor is one minus the argument, which is nonzero on the counted interval.",
+      "hypotheses": "Every scale is positive, so the reciprocal-scale exponent is positive and each denominator is strictly positive throughout the open unit interval.",
+      "nonvacuity": "For the unit-scale counterexample, the control has exactly the zeros of the Meijer power difference on the open interval.",
+      "quantifiers": "For each chosen tuple the control is a real function of a real variable restricted to the open unit interval in the zero count.",
+      "scope_and_credit": "The numerator-minus-denominator direction follows Equation Fourteen, and the requirement to count zeros of that function follows Conjecture Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval endpoints are excluded. Empty sets count as zero, and infinite zero sets are handled by the extended-cardinality convention.",
+      "clause": "zero-count-inequality",
+      "conclusion": "The extended cardinality of Fox zeros on the radius interval is at most the extended cardinality of control zeros on the unit interval.",
+      "definitions": "Set encard counts distinct points with value infinity for an infinite set. One set tests a complex Fox value for zero and the other tests a real control value for zero.",
+      "dependencies": "The comparison uses extended natural order. In the fixed example the Fox and Meijer zero sets agree by the inverse Mellin definition and the nonvanishing control divisor.",
+      "hypotheses": "Each zero condition is conjoined with the corresponding strict bounds. The same parameter tuple defines the functions on both sides.",
+      "nonvacuity": "At two unit scales per side, the fixed family gives two distinct Fox zeros and one distinct control zero, contradicting the proposed inequality.",
+      "quantifiers": "Every admissible tuple enters the comparison. Each zero set ranges over all real points satisfying its specified open-interval condition.",
+      "scope_and_credit": "Karp and Prilepkina pose this inequality in Conjecture Three. TrureTuring supplies the counterexample counts in its fixed Meijer family declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "afb0a6da607354424e242750923f7e334919fd488f0d7bf1288df97f2d9b87ca",
+  "repository": "lean4human/L4H-20261211-213011-4F1E-KarpPrilepkinaFoxFunctionZeroCount",
+  "reviewer_operation": "site-review-HonyqTa1a90a8t7VaEqEynSSqNE1ITTCCzRBgEaL6Po",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the universal vector domains and their componentwise inequalities, the two scalar definitions, every balance and scalar hypothesis, the Fox integrand and both contour branches, the control function, both open intervals and the direction of the distinct-zero comparison. The fixed source is Conjecture Three on page Seventeen of arXiv revision two. Equations Fourteen, Sixteen and Twenty One, Corollary One and Theorem Six give the definitions and contour setting. The original single-zero case and the separate representing-measure conjecture carry their own scope.",
+  "source_digest": "740ca028ebf3b39dad29225ab7e18639eb1333431d9b2ebc3557a0e9d560e1aa",
+  "target_id": "proposition"
+}
