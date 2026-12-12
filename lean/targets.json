@@ -24,6 +24,30 @@
           "value": "该猜想比较福克斯函数与由同一组尺度及位移参数构成的初等控制函数在各自开区间内的零点数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero excess uses the left loop and all positive excess uses the upward vertical line. Radius one and zero shifts are allowed. The interval endpoints are excluded and infinite sets have extended count infinity.",
+        "correspondence": {
+          "conclusion": "For every admissible tuple, the count of distinct Fox zeros strictly inside the radius is at most the count of distinct control zeros strictly inside the unit interval.",
+          "correspondence": "Finite real vectors represent the two scale and shift pairs. The Lean definitions implement the stated contours and functions, and extended set cardinalities give the two counts.",
+          "definitions": "Equation Fourteen gives the control. Equation Sixteen and Corollary One give the radius and excess. Equation Twenty One defines the Fox function by the normalized Gamma quotient integral.",
+          "hypotheses": "The dimensions are positive integers. All scales are positive, all shifts are nonnegative, the scale sums agree, the excess is nonnegative, and the radius is at most one.",
+          "reviewer": "site-review-HonyqTa1a90a8t7VaEqEynSSqNE1ITTCCzRBgEaL6Po",
+          "scope": "The source poses Conjecture Three for general balanced scales and includes zero excess. Theorem Eight supplies the positive-excess identity used in the authors’ single-zero result. The fixed Meijer counterexample applies at unit scales.",
+          "source_statement": "Conjecture Three on printed page Seventeen of the April 2015 arXiv revision asserts that the number of interior Fox zeros is bounded above by the number of interior control zeros."
+        },
+        "dependencies": "The source interpretation uses Equation Twenty One, Theorem Six, Equation Twenty Three and the interior left loop. The fixed Meijer family is a dependency of the separate disproof. The target imports Mathlib.",
+        "domains": "The scale and shift vectors are real and have the corresponding finite lengths. The Fox contour lies in the complex plane, and both zero sets are subsets of the reals.",
+        "evidence": {
+          "audit_sha256": "760c38f4cc2e03b87b0c0036486d78cec38d7bab3f8f5f4598bbf05bbb5cc225",
+          "owner_pull_request": 1,
+          "proposal_sha256": "afb0a6da607354424e242750923f7e334919fd488f0d7bf1288df97f2d9b87ca"
+        },
+        "nonvacuity": "Two components on each side with all scales one, numerator shifts three and three, and denominator shifts one and seven satisfy the entire hypothesis list with excess two and radius one.",
+        "preparer": "site-publication-8bc26109308aaef777d332be1d8cfd3f6866aef8",
+        "reviewer": "site-review-HonyqTa1a90a8t7VaEqEynSSqNE1ITTCCzRBgEaL6Po",
+        "source_sha256": "740ca028ebf3b39dad29225ab7e18639eb1333431d9b2ebc3557a0e9d560e1aa",
+        "target_digest": "37ec6246c0e67bd8ad5083c8fbdbbdfd6ffc981fec5c10f5c524922ff15be351"
+      },
       "source": {
         "authors": [
           "D. B. Karp",
@@ -35,7 +59,7 @@
         "revision": "8bc26109308aaef777d332be1d8cfd3f6866aef8",
         "sha256": "740ca028ebf3b39dad29225ab7e18639eb1333431d9b2ebc3557a0e9d560e1aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "37ec6246c0e67bd8ad5083c8fbdbbdfd6ffc981fec5c10f5c524922ff15be351"
     }
   }

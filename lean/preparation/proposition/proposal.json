@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p,q\\ge1$ be integers. Let $A,a\\in\\mathbb R^p$ and $B,b\\in\\mathbb R^q$ with $A_i>0$ and $a_i\\ge0$ for every $i$, and $B_j>0$ and $b_j\\ge0$ for every $j$. Define",
+      "id": "parameter-domains",
+      "lean_fragment": "  ∀ (p q : ℕ) (A : Fin p → ℝ) (B : Fin q → ℝ) (a : Fin p → ℝ) (b : Fin q → ℝ),\n    0 < p → 0 < q →\n    (∀ i, 0 < A i) → (∀ j, 0 < B j) → (∀ i, 0 ≤ a i) → (∀ j, 0 ≤ b j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mu=\\sum_{j=1}^q b_j-\\sum_{i=1}^p a_i+\\frac{p-q}{2},\n\\qquad\n\\rho=\\frac{\\prod_{i=1}^p A_i^{A_i}}{\\prod_{j=1}^q B_j^{B_j}}.\n$$",
+      "id": "excess-and-radius",
+      "lean_fragment": "noncomputable def FoxHZeroCount.radius {p q : ℕ} (A : Fin p → ℝ) (B : Fin q → ℝ) : ℝ :=\n  (∏ i, A i ^ A i) / (∏ j, B j ^ B j)\n\nnoncomputable def FoxHZeroCount.excess {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ) : ℝ :=\n  (∑ j, b j) - (∑ i, a i) + ((p : ℝ) - (q : ℝ)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\sum_{i=1}^p A_i=\\sum_{j=1}^q B_j$, $\\mu\\ge0$ and $\\rho\\le1$.",
+      "id": "balance-and-bounds",
+      "lean_fragment": "    0 ≤ FoxHZeroCount.excess a b → FoxHZeroCount.radius A B ≤ 1 →\n    (∑ i, A i) = (∑ j, B j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH(x)=H_{q,p}^{p,0}\\!\\left(x\\,\\middle|\\,\n\\begin{matrix}(B,b)\\\\(A,a)\\end{matrix}\\right)\n=\\frac{1}{2\\pi\\mathrm{i}}\\int_L x^{-s}\n \\frac{\\prod_{i=1}^p\\Gamma(A_i s+a_i)}{\\prod_{j=1}^q\\Gamma(B_j s+b_j)}\\,ds.\n$$",
+      "id": "fox-integrand",
+      "lean_fragment": "noncomputable def FoxHZeroCount.gammaQuot {p q : ℕ}\n    (A : Fin p → ℝ) (B : Fin q → ℝ) (a : Fin p → ℝ) (b : Fin q → ℝ)\n    (s : ℂ) : ℂ :=\n  (∏ i, Complex.Gamma ((A i : ℂ) * s + (a i : ℂ))) /\n    (∏ j, Complex.Gamma ((B j : ℂ) * s + (b j : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\mu>0$, take $L$ to be the upward line $\\operatorname{Re}s=1$, using the limit of the contour integrals truncated at heights $-R$ and $R$. For $\\mu=0$, take the left loop from $-\\infty-\\mathrm{i}$ to $1-\\mathrm{i}$, up to $1+\\mathrm{i}$, and back to $-\\infty+\\mathrm{i}$. This loop encloses the poles of the integrand.",
+      "id": "positive-excess-contour",
+      "lean_fragment": "noncomputable def FoxHZeroCount.foxH {p q : ℕ}\n    (A : Fin p → ℝ) (B : Fin q → ℝ) (a : Fin p → ℝ) (b : Fin q → ℝ)\n    (x : ℝ) : ℂ :=\n  if 1 < FoxHZeroCount.excess a b then\n    mellinInv 1 (FoxHZeroCount.gammaQuot A B a b) x\n  else if 0 < FoxHZeroCount.excess a b then\n    Filter.limUnder Filter.atTop (fun R : ℝ =>\n      ((2 * Real.pi : ℝ) : ℂ)⁻¹ *\n        (∫ t in -R..R,\n          let s : ℂ := 1 + (t : ℂ) * Complex.I\n          (x : ℂ) ^ (-s) * FoxHZeroCount.gammaQuot A B a b s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\mu>0$, take $L$ to be the upward line $\\operatorname{Re}s=1$, using the limit of the contour integrals truncated at heights $-R$ and $R$. For $\\mu=0$, take the left loop from $-\\infty-\\mathrm{i}$ to $1-\\mathrm{i}$, up to $1+\\mathrm{i}$, and back to $-\\infty+\\mathrm{i}$. This loop encloses the poles of the integrand.",
+      "id": "zero-excess-contour",
+      "lean_fragment": "/-- The left loop of Equation Twenty One with heights minus one and one and right edge one. -/\nnoncomputable def FoxHZeroCount.leftLoop {p q : ℕ}\n    (A : Fin p → ℝ) (B : Fin q → ℝ) (a : Fin p → ℝ) (b : Fin q → ℝ)\n    (x : ℝ) : ℂ :=\n  let f : ℂ → ℂ := fun s => (x : ℂ) ^ (-s) * FoxHZeroCount.gammaQuot A B a b s\n  Filter.limUnder Filter.atTop (fun R : ℝ =>\n    (2 * (Real.pi : ℂ) * Complex.I)⁻¹ *\n      ((∫ t in -R..1, f ((t : ℂ) - Complex.I)) +\n        Complex.I * (∫ t in -1..1, f (1 + (t : ℂ) * Complex.I)) +\n        (∫ t in 1..(-R), f ((t : ℂ) + Complex.I))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0<t<1$, define the control function by\n\n$$\nQ(t)=\\sum_{i=1}^p \\frac{t^{a_i/A_i}}{1-t^{1/A_i}}\n-\\sum_{j=1}^q \\frac{t^{b_j/B_j}}{1-t^{1/B_j}}.\n$$",
+      "id": "control-function",
+      "lean_fragment": "noncomputable def FoxHZeroCount.control {p q : ℕ}\n    (A : Fin p → ℝ) (B : Fin q → ℝ) (a : Fin p → ℝ) (b : Fin q → ℝ)\n    (t : ℝ) : ℝ :=\n  (∑ i, t ^ (a i / A i) / (1 - t ^ ((1 : ℝ) / A i))) -\n    (∑ j, t ^ (b j / B j) / (1 - t ^ ((1 : ℝ) / B j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts the following inequality for every choice of the parameters satisfying the given assumptions. Each count is the cardinality of a set of distinct zeros, with an infinite zero set assigned an infinite count.\n\n$$\n\\#\\{x\\in(0,\\rho): H(x)=0\\}\n\\;\\le\\;\n\\#\\{t\\in(0,1): Q(t)=0\\}.\n$$",
+      "id": "zero-count-inequality",
+      "lean_fragment": "    {x : ℝ | x ∈ Set.Ioo 0 (FoxHZeroCount.radius A B) ∧\n      FoxHZeroCount.foxH A B a b x = 0}.encard ≤\n    {t : ℝ | t ∈ Set.Ioo 0 1 ∧ FoxHZeroCount.control A B a b t = 0}.encard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8bc26109308aaef777d332be1d8cfd3f6866aef8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the parameter domains, both contour choices, and the comparison of distinct interior zeros. TrureTuring’s Meijer counterexample supplies two Fox zeros and one control zero at unit scales.",
+      "credit": "D. B. Karp and E. G. Prilepkina posed Conjecture Three in the second arXiv version and reported the single Fox zero case using Theorem Eight. TrureTuring proved the Meijer counterexample family that supplies the unit scale instance.",
+      "motivation": "Karp and Prilepkina asked whether an elementary function built from the same scales and shifts bounds the number of interior zeros of the Fox function.",
+      "statement": "Let $p,q\\ge1$ be integers. Let $A,a\\in\\mathbb R^p$ and $B,b\\in\\mathbb R^q$ with $A_i>0$ and $a_i\\ge0$ for every $i$, and $B_j>0$ and $b_j\\ge0$ for every $j$. Define\n\n$$\n\\mu=\\sum_{j=1}^q b_j-\\sum_{i=1}^p a_i+\\frac{p-q}{2},\n\\qquad\n\\rho=\\frac{\\prod_{i=1}^p A_i^{A_i}}{\\prod_{j=1}^q B_j^{B_j}}.\n$$\n\nAssume $\\sum_{i=1}^p A_i=\\sum_{j=1}^q B_j$, $\\mu\\ge0$ and $\\rho\\le1$.\n\nFor $0<x<\\rho$, define the Fox H-function by the Mellin–Barnes integral\n\n$$\nH(x)=H_{q,p}^{p,0}\\!\\left(x\\,\\middle|\\,\n\\begin{matrix}(B,b)\\\\(A,a)\\end{matrix}\\right)\n=\\frac{1}{2\\pi\\mathrm{i}}\\int_L x^{-s}\n \\frac{\\prod_{i=1}^p\\Gamma(A_i s+a_i)}{\\prod_{j=1}^q\\Gamma(B_j s+b_j)}\\,ds.\n$$\n\nFor $\\mu>0$, take $L$ to be the upward line $\\operatorname{Re}s=1$, using the limit of the contour integrals truncated at heights $-R$ and $R$. For $\\mu=0$, take the left loop from $-\\infty-\\mathrm{i}$ to $1-\\mathrm{i}$, up to $1+\\mathrm{i}$, and back to $-\\infty+\\mathrm{i}$. This loop encloses the poles of the integrand.\n\nFor $0<t<1$, define the control function by\n\n$$\nQ(t)=\\sum_{i=1}^p \\frac{t^{a_i/A_i}}{1-t^{1/A_i}}\n-\\sum_{j=1}^q \\frac{t^{b_j/B_j}}{1-t^{1/B_j}}.\n$$\n\nThe conjecture asserts the following inequality for every choice of the parameters satisfying the given assumptions. Each count is the cardinality of a set of distinct zeros, with an infinite zero set assigned an infinite count.\n\n$$\n\\#\\{x\\in(0,\\rho): H(x)=0\\}\n\\;\\le\\;\n\\#\\{t\\in(0,1): Q(t)=0\\}.\n$$",
+      "title": "Karp–Prilepkina Fox H-Function Zero-Count Conjecture"
+    },
+    "zh": {
+      "contribution": "形式化命题明确参数范围、两种积分围道和开区间内不同零点的计数。将尺度全取为一后，梅耶反例给出两个福克斯函数零点和一个控制函数零点。",
+      "credit": "卡尔普与普里列普金娜在论文预印本第二版提出猜想三，并报告用定理八处理福克斯函数恰有一个零点的情形。TrureTuring 证明了给出单位尺度反例的梅耶函数反例族。",
+      "motivation": "卡尔普与普里列普金娜询问，由同一组尺度和位移构成的初等控制函数，其零点数能否作为福克斯函数内部零点数的上界。",
+      "statement": "任取正整数 $p,q$。设 $A,a\\in\\mathbb R^p$，$B,b\\in\\mathbb R^q$，且每个 $i$ 都满足 $A_i>0$、$a_i\\ge0$，每个 $j$ 都满足 $B_j>0$、$b_j\\ge0$。定义\n\n$$\n\\mu=\\sum_{j=1}^q b_j-\\sum_{i=1}^p a_i+\\frac{p-q}{2},\n\\qquad\n\\rho=\\frac{\\prod_{i=1}^p A_i^{A_i}}{\\prod_{j=1}^q B_j^{B_j}}.\n$$\n\n假设 $\\sum_{i=1}^p A_i=\\sum_{j=1}^q B_j$、$\\mu\\ge0$ 且 $\\rho\\le1$。\n\n对于 $0<x<\\rho$，由梅林–巴恩斯积分定义福克斯 H 函数\n\n$$\nH(x)=H_{q,p}^{p,0}\\!\\left(x\\,\\middle|\\,\n\\begin{matrix}(B,b)\\\\(A,a)\\end{matrix}\\right)\n=\\frac{1}{2\\pi\\mathrm{i}}\\int_L x^{-s}\n \\frac{\\prod_{i=1}^p\\Gamma(A_i s+a_i)}{\\prod_{j=1}^q\\Gamma(B_j s+b_j)}\\,ds.\n$$\n\n当 $\\mu>0$ 时，$L$ 取向上行进的直线 $\\operatorname{Re}s=1$，并取在虚部 $-R$ 与 $R$ 处截断的积分的极限。当 $\\mu=0$ 时，取左回路，从 $-\\infty-\\mathrm{i}$ 行至 $1-\\mathrm{i}$，再向上行至 $1+\\mathrm{i}$，最后返回 $-\\infty+\\mathrm{i}$。该回路包围被积函数的极点。\n\n对于 $0<t<1$，定义控制函数\n\n$$\nQ(t)=\\sum_{i=1}^p \\frac{t^{a_i/A_i}}{1-t^{1/A_i}}\n-\\sum_{j=1}^q \\frac{t^{b_j/B_j}}{1-t^{1/B_j}}.\n$$\n\n猜想断言，对满足上述条件的每组参数，下列不等式都成立。每个计数取不同零点的集合基数，无穷零点集的计数为无穷。\n\n$$\n\\#\\{x\\in(0,\\rho): H(x)=0\\}\n\\;\\le\\;\n\\#\\{t\\in(0,1): Q(t)=0\\}.\n$$",
+      "title": "Karp–Prilepkina 福克斯 H 函数零点计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213011-4F1E-KarpPrilepkinaFoxFunctionZeroCount",
+  "review_scope": {
+    "boundary_cases": "Zero excess uses the left loop and all positive excess uses the upward vertical line. Radius one and zero shifts are allowed. The interval endpoints are excluded and infinite sets have extended count infinity.",
+    "correspondence": {
+      "conclusion": "For every admissible tuple, the count of distinct Fox zeros strictly inside the radius is at most the count of distinct control zeros strictly inside the unit interval.",
+      "correspondence": "Finite real vectors represent the two scale and shift pairs. The Lean definitions implement the stated contours and functions, and extended set cardinalities give the two counts.",
+      "definitions": "Equation Fourteen gives the control. Equation Sixteen and Corollary One give the radius and excess. Equation Twenty One defines the Fox function by the normalized Gamma quotient integral.",
+      "hypotheses": "The dimensions are positive integers. All scales are positive, all shifts are nonnegative, the scale sums agree, the excess is nonnegative, and the radius is at most one.",
+      "reviewer": "site-review-HonyqTa1a90a8t7VaEqEynSSqNE1ITTCCzRBgEaL6Po",
+      "scope": "The source poses Conjecture Three for general balanced scales and includes zero excess. Theorem Eight supplies the positive-excess identity used in the authors’ single-zero result. The fixed Meijer counterexample applies at unit scales.",
+      "source_statement": "Conjecture Three on printed page Seventeen of the April 2015 arXiv revision asserts that the number of interior Fox zeros is bounded above by the number of interior control zeros."
+    },
+    "dependencies": "The source interpretation uses Equation Twenty One, Theorem Six, Equation Twenty Three and the interior left loop. The fixed Meijer family is a dependency of the separate disproof. The target imports Mathlib.",
+    "domains": "The scale and shift vectors are real and have the corresponding finite lengths. The Fox contour lies in the complex plane, and both zero sets are subsets of the reals.",
+    "nonvacuity": "Two components on each side with all scales one, numerator shifts three and three, and denominator shifts one and seven satisfy the entire hypothesis list with excess two and radius one.",
+    "preparer": "site-publication-8bc26109308aaef777d332be1d8cfd3f6866aef8",
+    "reviewer": "site-review-HonyqTa1a90a8t7VaEqEynSSqNE1ITTCCzRBgEaL6Po",
+    "source_sha256": "740ca028ebf3b39dad29225ab7e18639eb1333431d9b2ebc3557a0e9d560e1aa",
+    "target_digest": "37ec6246c0e67bd8ad5083c8fbdbbdfd6ffc981fec5c10f5c524922ff15be351"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. B. Karp",
+      "E. G. Prilepkina"
+    ],
+    "locator": "Section Four, printed page Seventeen, Conjecture Three, revision two of arXiv 1501.05388.",
+    "path": "README.md",
+    "prior_credit": "D. B. Karp and E. G. Prilepkina posed the conjecture and reported the case of a single interior Fox function zero using Theorem Eight. The counterexample family proved by TrureTuring for the Meijer function refutes the Fox function comparison when every scale equals one.",
+    "revision": "8bc26109308aaef777d332be1d8cfd3f6866aef8",
+    "sha256": "740ca028ebf3b39dad29225ab7e18639eb1333431d9b2ebc3557a0e9d560e1aa"
+  },
+  "source_digest": "740ca028ebf3b39dad29225ab7e18639eb1333431d9b2ebc3557a0e9d560e1aa",
+  "sources": {
+    "README.md": {
+      "sha256": "740ca028ebf3b39dad29225ab7e18639eb1333431d9b2ebc3557a0e9d560e1aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\nnoncomputable def FoxHZeroCount.gammaQuot {p q : ℕ}\n    (A : Fin p → ℝ) (B : Fin q → ℝ) (a : Fin p → ℝ) (b : Fin q → ℝ)\n    (s : ℂ) : ℂ :=\n  (∏ i, Complex.Gamma ((A i : ℂ) * s + (a i : ℂ))) /\n    (∏ j, Complex.Gamma ((B j : ℂ) * s + (b j : ℂ)))\n\nnoncomputable def FoxHZeroCount.radius {p q : ℕ} (A : Fin p → ℝ) (B : Fin q → ℝ) : ℝ :=\n  (∏ i, A i ^ A i) / (∏ j, B j ^ B j)\n\nnoncomputable def FoxHZeroCount.excess {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ) : ℝ :=\n  (∑ j, b j) - (∑ i, a i) + ((p : ℝ) - (q : ℝ)) / 2\n\n/-- The left loop of Equation Twenty One with heights minus one and one and right edge one. -/\nnoncomputable def FoxHZeroCount.leftLoop {p q : ℕ}\n    (A : Fin p → ℝ) (B : Fin q → ℝ) (a : Fin p → ℝ) (b : Fin q → ℝ)\n    (x : ℝ) : ℂ :=\n  let f : ℂ → ℂ := fun s => (x : ℂ) ^ (-s) * FoxHZeroCount.gammaQuot A B a b s\n  Filter.limUnder Filter.atTop (fun R : ℝ =>\n    (2 * (Real.pi : ℂ) * Complex.I)⁻¹ *\n      ((∫ t in -R..1, f ((t : ℂ) - Complex.I)) +\n        Complex.I * (∫ t in -1..1, f (1 + (t : ℂ) * Complex.I)) +\n        (∫ t in 1..(-R), f ((t : ℂ) + Complex.I))))\n\n/-- The upward vertical contour for positive excess, and the left loop for zero excess. -/\nnoncomputable def FoxHZeroCount.foxH {p q : ℕ}\n    (A : Fin p → ℝ) (B : Fin q → ℝ) (a : Fin p → ℝ) (b : Fin q → ℝ)\n    (x : ℝ) : ℂ :=\n  if 1 < FoxHZeroCount.excess a b then\n    mellinInv 1 (FoxHZeroCount.gammaQuot A B a b) x\n  else if 0 < FoxHZeroCount.excess a b then\n    Filter.limUnder Filter.atTop (fun R : ℝ =>\n      ((2 * Real.pi : ℝ) : ℂ)⁻¹ *\n        (∫ t in -R..R,\n          let s : ℂ := 1 + (t : ℂ) * Complex.I\n          (x : ℂ) ^ (-s) * FoxHZeroCount.gammaQuot A B a b s))\n  else\n    FoxHZeroCount.leftLoop A B a b x\n\nnoncomputable def FoxHZeroCount.control {p q : ℕ}\n    (A : Fin p → ℝ) (B : Fin q → ℝ) (a : Fin p → ℝ) (b : Fin q → ℝ)\n    (t : ℝ) : ℝ :=\n  (∑ i, t ^ (a i / A i) / (1 - t ^ ((1 : ℝ) / A i))) -\n    (∑ j, t ^ (b j / B j) / (1 - t ^ ((1 : ℝ) / B j)))\n\n/-- Karp and Prilepkina, Section Four, printed page Seventeen, Conjecture Three. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (A : Fin p → ℝ) (B : Fin q → ℝ) (a : Fin p → ℝ) (b : Fin q → ℝ),\n    0 < p → 0 < q →\n    (∀ i, 0 < A i) → (∀ j, 0 < B j) → (∀ i, 0 ≤ a i) → (∀ j, 0 ≤ b j) →\n    0 ≤ FoxHZeroCount.excess a b → FoxHZeroCount.radius A B ≤ 1 →\n    (∑ i, A i) = (∑ j, B j) →\n    {x : ℝ | x ∈ Set.Ioo 0 (FoxHZeroCount.radius A B) ∧\n      FoxHZeroCount.foxH A B a b x = 0}.encard ≤\n    {t : ℝ | t ∈ Set.Ioo 0 1 ∧ FoxHZeroCount.control A B a b t = 0}.encard\n",
+    "state": "preparing",
+    "target_digest": "37ec6246c0e67bd8ad5083c8fbdbbdfd6ffc981fec5c10f5c524922ff15be351"
+  },
+  "target_id": "proposition"
+}
